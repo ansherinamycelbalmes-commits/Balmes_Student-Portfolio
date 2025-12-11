@@ -1,0 +1,442 @@
+@import url('https://fonts.googleapis.com/css2?family=Parisienne&family=Playfair+Display:wght@400;600&display=swap');
+
+/* ================= GLOBAL ================= */
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  height: 100%;
+  font-family: 'Playfair Display', serif;
+  background-color: #f9f9f9;
+  background-image: url('images/pink.png');
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* ================= HEADINGS ================= */
+h2 {
+  font-family: 'Parisienne', cursive;
+  color: #7a3143;
+  text-align: center;
+  font-size: 24px;
+}
+
+p {
+  font-family: 'Parisienne', cursive;
+  color: #7a3143;
+  text-align: center;
+  font-size: 20px;
+}
+
+.proj-header {
+  text-align: center;
+  font-size: 22px;
+  color: #7a3143;
+  font-weight: 700;
+}
+
+/* ================= NAVIGATION ================= */
+.card-nav-center,
+.card-nav-logged-in {
+  background: white;
+  padding: 12px 25px;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  width: min(94%, 1100px);
+  margin: 20px auto;
+}
+
+.card-nav-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.card-nav-logged-in {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-left-container {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 18px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #7a3143;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 6px;
+}
+
+.nav-links a:hover {
+  background-color: #efb6c4;
+  color: #fff;
+}
+
+.logo-center,
+.logo-left {
+  max-width: 120px;
+}
+
+.nav-right .btn-logout {
+  background-color: #db6a8b;
+  padding: 8px 20px;
+  border-radius: 20px;
+  color: #fff;
+  text-decoration: none;
+}
+
+/* ================= BUTTONS ================= */
+.btn, 
+.login-button, 
+.register-button, 
+.save-btn, 
+.project-form button {
+  background-color: #db6a8b;
+  color: white;
+  padding: 10px 22px;
+  border-radius: 22px;
+  text-decoration: none;
+  font-weight: 700;
+  font-family: 'Playfair Display', serif;
+  cursor: pointer;
+  border: none;
+  display: inline-block;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+  margin-top: 15px; /* spacing above buttons */
+}
+
+.btn:hover,
+.login-button:hover,
+.register-button:hover,
+.save-btn:hover,
+.project-form button:hover {
+  background-color: #5b2432;
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  border: 2px solid #db6a8b;
+  color: #db6a8b;
+  background: transparent;
+  padding: 8px 20px;
+  font-size: 15px;
+  border-radius: 22px;
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+
+.btn-outline:hover {
+  background-color: #db6a8b;
+  color: white;
+  transform: translateY(-2px);
+}
+
+/* ================= DANGER BUTTON ================= */
+.btn-danger {
+  border: 2px solid #db6a8b;
+  color: #db6a8b;
+  background: transparent;
+  padding: 8px 20px;
+  font-size: 15px;
+  border-radius: 22px;
+  text-decoration: none;
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+
+.btn-danger:hover {
+  background-color: #a74260;
+  color: white;
+  transform: translateY(-2px);
+}
+
+/* ================= ADD PROJECT BUTTON SPECIFIC SPACING ================= */
+.project-form .btn-danger {
+  margin-top: 25px; /* extra space above Add Project button */
+}
+
+/* ================= REGISTER/LOGIN CONSISTENCY ================= */
+.login-button, 
+.register-button {
+  width: auto;
+  min-width: 120px;
+  text-align: center;
+}
+
+/* ================= CONTENT BOX ================= */
+.content {
+  width: min(94%, 1100px);
+  margin: 30px auto;
+  padding: 20px;
+  background-color: rgba(255, 255, 255, 0.55);
+  border-radius: 12px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.18);
+}
+
+/* ================= FORMS ================= */
+.login-container,
+.register-container,
+.profile-container,
+.project-form-container {
+  max-width: 400px;
+  margin: 40px auto;
+  padding: 30px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.95);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-top: 12px;
+  color: #7a3143;
+}
+
+/* ================= FORM INPUTS ================= */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+textarea,
+input[type="file"] {
+  width: 100%;
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid #db6a8b;
+  font-family: 'Playfair Display', serif;
+}
+
+/* ================= FILE INPUT ================= */
+input[type="file"] {
+  background: #fff0f5;
+  cursor: pointer;
+  font-size: 15px;
+  color: #7a3143;
+  display: flex;
+  align-items: center;
+}
+
+input[type="file"]::file-selector-button {
+  background-color: #db6a8b;
+  color: #fff;
+  border: none;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-right: 10px;
+}
+
+input[type="file"]::file-selector-button:hover {
+  background-color: #5b2432;
+}
+
+/* ================= DASHBOARD LIST ================= */
+.project-list-dash {
+  list-style: none;
+  padding: 0;
+  margin-top: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: center;
+}
+
+.project-item-dash {
+  width: 100%;
+  max-width: 500px;
+  background: rgba(255, 255, 255, 0.85);
+  padding: 12px 18px;
+  border-radius: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+}
+
+.project-item-dash span {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.project-item-dash .btn-outline {
+  padding: 6px 16px;
+  font-size: 14px;
+}
+
+/* ================= PROJECT TABLE ================= */
+.project-list-container {
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 20px;
+  background: rgba(255,255,255,0.65);
+  border-radius: 16px;
+}
+
+.project-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.project-table th,
+.project-table td {
+  padding: 12px;
+  text-align: center;
+}
+
+.project-img {
+  width: 90px;
+  height: 90px;
+  border-radius: 10px;
+}
+
+/* ================= PUBLIC PORTFOLIO GRID ================= */
+.project-grid {
+  column-gap: 22px;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+  margin-top: 30px;
+}
+
+.project-card {
+  break-inside: avoid;
+  display: inline-block;
+  width: 100%;
+  background: rgba(255,255,255,0.85);
+  padding: 16px 20px;
+  margin-bottom: 22px;
+  border-radius: 18px;
+  text-align: center;
+  color: #7a3143;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.12);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 38px rgba(0,0,0,0.16);
+}
+
+.project-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  margin: 10px 0 6px;
+  font-weight: 700;
+}
+
+.project-card p {
+  font-size: 15px;
+  opacity: 0.85;
+  margin-bottom: 14px;
+}
+
+.project-card img,
+.project-image {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+}
+
+.small-btn {
+  font-size: 14px;
+  padding: 6px 14px;
+  border-radius: 16px;
+}
+
+/* ================= PORTFOLIO HEADER ================= */
+.portfolio-header {
+  text-align: center;
+  margin: 20px 0;
+}
+
+.portfolio-header h2 {
+  font-size: 34px;
+}
+
+.portfolio-sub {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  color: #7a3143;
+  opacity: 0.85;
+  margin-bottom: 20px;
+}
+
+.divider {
+  width: 60%;
+  margin: 25px auto;
+  border: none;
+  height: 2px;
+  background: #db6a8b;
+  border-radius: 20px;
+  opacity: 0.4;
+}
+
+/* ================= IMAGE MODAL ================= */
+.image-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  z-index: 9999;
+  animation: fadeIn 0.2s ease;
+}
+
+.modal-content,
+.modal-content-img {
+  display: block;
+  max-width: 90%;
+  margin: 80px auto;
+  border-radius: 14px;
+}
+
+.close-modal {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  font-size: 36px;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* ================= MOBILE RESPONSIVE ================= */
+@media (max-width: 720px) {
+  .card-nav-logged-in {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 900px) {
+  .project-grid { column-count: 2; }
+}
+
+@media (max-width: 600px) {
+  .project-grid { column-count: 1; }
+}
+
+/* ================= KEYFRAMES ================= */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

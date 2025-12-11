@@ -1,0 +1,65 @@
+{% extends "layout.html" %}
+
+{% block title %}{{ user.username }}'s Portfolio{% endblock %}
+
+{% block content %}
+<div class="portfolio-header">
+  <h2>{{ user.username }}'s Portfolio</h2>
+  <p class="portfolio-sub">
+    <strong>Course:</strong> {{ user.course or 'N/A' }}<br>
+    <strong>Bio:</strong> {{ user.bio or 'No bio provided' }}
+  </p>
+  <a href="{{ url_for('download_portfolio', username=user.username) }}" class="btn">Download PDF</a>
+</div>
+
+<hr class="divider">
+
+<div class="project-grid">
+  {% if projects %}
+    {% for p in projects %}
+      <div class="project-card" {% if p.image_file %} data-img-url="{{ url_for('static', filename='uploads/' + p.image_file) }}" {% endif %}>
+        {% if p.image_file %}
+          <img src="{{ url_for('static', filename='uploads/' + p.image_file) }}" alt="{{ p.title }}" class="project-image">
+        {% endif %}
+        <h3>{{ p.title }}</h3>
+        <p>{{ p.description }}</p>
+        <a class="btn-outline small-btn">View Project</a>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p>No projects yet.</p>
+  {% endif %}
+</div>
+
+<!-- IMAGE MODAL -->
+<div class="image-modal" id="imageModal">
+  <span class="close-modal" id="closeModalBtn">&times;</span>
+  <img id="modalImage" class="modal-content-img">
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Open modal when clicking a card that has data-img-url
+  document.querySelectorAll('.project-card[data-img-url]').forEach(card => {
+    card.addEventListener('click', function (e) {
+      // prevent clicks on buttons/links inside card from also opening modal
+      if (e.target.closest('a')) return;
+      const src = this.getAttribute('data-img-url');
+      if (src) {
+        document.getElementById('modalImage').src = src;
+        document.getElementById('imageModal').style.display = 'block';
+      }
+    });
+  });
+
+  // Close modal handlers
+  document.getElementById('closeModalBtn').addEventListener('click', () => {
+    document.getElementById('imageModal').style.display = 'none';
+  });
+  document.getElementById('imageModal').addEventListener('click', (e) => {
+    if (e.target === e.currentTarget) document.getElementById('imageModal').style.display = 'none';
+  });
+});
+</script>
+
+{% endblock %}

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='site.css') }}">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<header>
+  {% if not current_user.is_authenticated %}
+  <!-- LOGGED OUT: CENTERED -->
+  <nav class="card-nav-center">
+    <div class="logo-container-center">
+      <a href="{{ url_for('home') }}">
+        <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo" class="logo-center">
+      </a>
+    </div>
+
+    <div class="nav-cta-center">
+      <a href="{{ url_for('login') }}" class="btn btn-outline">Login</a>
+      <a href="{{ url_for('register') }}" class="btn btn-primary">Register</a>
+    </div>
+  </nav>
+  {% else %}
+  <!-- LOGGED IN: LEFT LOGO, LEFT NAV, RIGHT LOGOUT -->
+  <nav class="card-nav-logged-in">
+    <!-- LEFT: Logo + Nav links -->
+    <div class="nav-left-container">
+      <a href="{{ url_for('home') }}">
+        <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo" class="logo-left">
+      </a>
+      <div class="nav-links">
+        {% if current_user.is_admin %}
+          <a href="{{ url_for('admin_dashboard') }}">Admin</a>
+        {% endif %}
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('profile') }}">Profile</a>
+        <a href="{{ url_for('projects') }}">Projects</a>
+      </div>
+    </div>
+
+    <!-- RIGHT: Logout -->
+    <div class="nav-right">
+      <a href="{{ url_for('logout') }}" class="btn-logout">Logout</a>
+    </div>
+  </nav>
+  {% endif %}
+</header>
+
+<!-- =================== MAIN CONTENT =================== -->
+<main class="content">
+  {% block content %}{% endblock %}
+</main>
+
+</body>
+</html>

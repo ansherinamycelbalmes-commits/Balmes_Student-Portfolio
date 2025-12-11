@@ -1,0 +1,85 @@
+{% extends "layout.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<h2>Welcome to the Student Portfolio</h2>
+<p>Build your online portfolio and showcase your school projects easily.</p>
+
+<!-- Canvas for spark effect -->
+<canvas id="sparkCanvas"></canvas>
+
+<style>
+  #sparkCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 9999;
+  }
+</style>
+
+<script>
+  const canvas = document.getElementById('sparkCanvas');
+  const ctx = canvas.getContext('2d');
+  let sparks = [];
+
+  // Resize the canvas to full window size
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+
+  // Create sparks on click
+  function createSparks(x, y) {
+    const count = 8; // number of sparks
+    const color = '#ff99cc'; // spark color
+    const size = 10; // length of spark line
+    const radius = 20; // how far they travel
+    const duration = 500; // animation time in ms
+    const now = performance.now();
+
+    for (let i = 0; i < count; i++) {
+      const angle = (2 * Math.PI * i) / count;
+      sparks.push({ x, y, angle, start: now, duration, color, size, radius });
+    }
+  }
+
+  function animate(timestamp) {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    sparks = sparks.filter(s => {
+      const progress = (timestamp - s.start) / s.duration;
+      if (progress >= 1) return false;
+
+      const eased = progress * (2 - progress);
+      const dist = eased * s.radius;
+      const lineLength = s.size * (1 - eased);
+
+      const x1 = s.x + dist * Math.cos(s.angle);
+      const y1 = s.y + dist * Math.sin(s.angle);
+      const x2 = s.x + (dist + lineLength) * Math.cos(s.angle);
+      const y2 = s.y + (dist + lineLength) * Math.sin(s.angle);
+
+      ctx.strokeStyle = s.color;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+
+      return true;
+    });
+
+    requestAnimationFrame(animate);
+  }
+
+  requestAnimationFrame(animate);
+
+  document.addEventListener('click', (e) => {
+    createSparks(e.clientX, e.clientY);
+  });
+</script>
+{% endblock %}
